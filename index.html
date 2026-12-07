@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>RX do Setor Bancário do Estado de São Paulo</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #4A0404;
+            font-family: Georgia, "Times New Roman", serif;
+            color: #2B2B2B;
+        }
+
+        #login {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .cartao {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 32px 28px;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .titulo {
+            font-size: 21px;
+            font-weight: bold;
+            line-height: 1.3;
+            color: #4A0404;
+            margin: 0 0 8px;
+        }
+
+        .sub {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #5C5C5C;
+            margin: 0 0 24px;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #C9C9C9;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        input[type="password"]:focus {
+            border-color: #B8322A;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(184, 50, 42, 0.2);
+        }
+
+        button {
+            margin-top: 16px;
+            width: 100%;
+            padding: 12px;
+            background: #B8322A;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            transition: background 0.2s;
+        }
+
+        button:hover,
+        button:focus-visible { background: #6E1410; }
+
+        #erro {
+            min-height: 20px;
+            margin: 12px 0 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #B8322A;
+        }
+
+        .credito {
+            margin: 20px 0 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #8C8C8C;
+        }
+
+        #report {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            background: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+<main id="login">
+    <form class="cartao" id="form-login">
+        <h1 class="titulo">RX do Setor Bancário<br>do Estado de São Paulo</h1>
+        <p class="sub">Insira a senha para acessar o relatório</p>
+
+        <label for="senha" hidden>Senha</label>
+        <input type="password" id="senha" placeholder="Senha" autocomplete="off" autofocus>
+        <button type="submit">Entrar</button>
+
+        <p id="erro" role="alert"></p>
+        <p class="credito">FETEC-CUT/SP · Desenvolvido por Instituto Fibonacci</p>
+    </form>
+</main>
+
+<iframe id="report" title="RX do Setor Bancário do Estado de São Paulo" allowfullscreen></iframe>
+
+<script>
+    // ====== EDITE APENAS ESTAS DUAS LINHAS ======
+    const SENHA = "fetec123";
+    const URL_RELATORIO = "https://app.powerbi.com/view?r=eyJrIjoiM2RlZTIwM2EtZGEzNy00OTMzLWE2ZjUtMmQyMDViZjc5ZDYwIiwidCI6ImIzZmQ1NzY3LTI2YTYtNGMzYy1hZmY1LTViNjQ0NGE2YmY2NCJ9";
+    // ============================================
+
+    const form = document.getElementById("form-login");
+    const campo = document.getElementById("senha");
+    const erro = document.getElementById("erro");
+    const relatorio = document.getElementById("report");
+
+    form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        if (campo.value === SENHA) {
+            document.getElementById("login").style.display = "none";
+            relatorio.src = URL_RELATORIO;
+            relatorio.style.display = "block";
+        } else {
+            erro.textContent = "Senha incorreta. Tente novamente.";
+            campo.value = "";
+            campo.focus();
+        }
+    });
+
+    campo.addEventListener("input", function () {
+        erro.textContent = "";
+    });
+</script>
+
+</body>
+</html>
